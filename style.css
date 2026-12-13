@@ -1,6 +1,18 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
+:root {
+    --bg-color: #0d0d12;
+    --section-bg: #111118;
+    --card-bg: #191922;
+    --text-color: #f5f5f7;
+    --muted-color: #9999a8;
+    --accent-color: #a78bfa;
+    --accent-dark: #8b5cf6;
+    --border-color: #292936;
+    --font-family: 'Inter', sans-serif;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -12,9 +24,9 @@ html {
 }
 
 body {
-    font-family: 'Inter', sans-serif;
-    background: #0d0d12;
-    color: #f5f5f7;
+    font-family: var(--font-family);
+    background: var(--bg-color);
+    color: var(--text-color);
     line-height: 1.7;
 }
 
@@ -23,25 +35,24 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 22px 10%;
-    background: rgba(13, 13, 18, 0.9);
-    border-bottom: 1px solid #24242e;
+    background: var(--bg-color);
+    border-bottom: 1px solid var(--border-color);
     position: sticky;
     top: 0;
     z-index: 100;
-    backdrop-filter: blur(12px);
 }
 
 .logo {
     font-size: 23px;
     font-weight: 800;
-    color: white;
+    color: var(--text-color);
     text-decoration: none;
 }
 
 .logo span,
 .hero h1 span,
 .contact-section h2 span {
-    color: #a78bfa;
+    color: var(--accent-color);
 }
 
 .nav-links {
@@ -51,19 +62,19 @@ body {
 }
 
 .nav-links a {
-    color: #aaaab8;
+    color: var(--muted-color);
     text-decoration: none;
     font-size: 14px;
     transition: 0.3s;
 }
 
 .nav-links a:hover {
-    color: #a78bfa;
+    color: var(--accent-color);
 }
 
 section {
     padding: 110px 10%;
-    scroll-margin-top: 75px;
+    scroll-margin-top: 80px;
 }
 
 .hero {
@@ -80,7 +91,7 @@ section {
 
 .tag {
     display: inline-block;
-    color: #a78bfa;
+    color: var(--accent-color);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -101,7 +112,7 @@ section {
 }
 
 .hero p {
-    color: #9999a8;
+    color: var(--muted-color);
     max-width: 500px;
     margin-bottom: 30px;
 }
@@ -123,7 +134,7 @@ section {
 }
 
 .primary {
-    background: #8b5cf6;
+    background: var(--accent-dark);
     color: white;
 }
 
@@ -134,19 +145,19 @@ section {
 
 .secondary {
     border: 1px solid #444451;
-    color: white;
+    color: var(--text-color);
 }
 
 .secondary:hover {
-    border-color: #a78bfa;
-    color: #a78bfa;
+    border-color: var(--accent-color);
+    color: var(--accent-color);
 }
 
 .hero-image {
     width: 300px;
     height: 350px;
     flex-shrink: 0;
-    border: 2px solid #8b5cf6;
+    border: 2px solid var(--accent-dark);
     border-radius: 25px;
     overflow: hidden;
     box-shadow: 0 0 50px rgba(139, 92, 246, 0.15);
@@ -156,10 +167,11 @@ section {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
 }
 
 #projects {
-    background: #111118;
+    background: var(--section-bg);
 }
 
 .section-heading {
@@ -175,7 +187,7 @@ section {
 
 .section-heading p,
 .contact-section p {
-    color: #9999a8;
+    color: var(--muted-color);
 }
 
 .cards {
@@ -185,21 +197,21 @@ section {
 }
 
 .card {
-    background: #191922;
+    background: var(--card-bg);
     padding: 30px;
-    border: 1px solid #292936;
+    border: 1px solid var(--border-color);
     border-radius: 15px;
     transition: 0.3s;
 }
 
 .card:hover {
     transform: translateY(-8px);
-    border-color: #8b5cf6;
+    border-color: var(--accent-dark);
     box-shadow: 0 10px 35px rgba(139, 92, 246, 0.1);
 }
 
 .project-number {
-    color: #a78bfa;
+    color: var(--accent-color);
     font-size: 13px;
     font-weight: 700;
 }
@@ -210,16 +222,20 @@ section {
 }
 
 .card p {
-    color: #9999a8;
+    color: var(--muted-color);
     font-size: 14px;
     margin-bottom: 25px;
 }
 
 .card a {
-    color: #a78bfa;
+    color: var(--accent-color);
     text-decoration: none;
     font-size: 14px;
     font-weight: 600;
+}
+
+.card a:hover {
+    text-decoration: underline;
 }
 
 .contact-section {
@@ -243,21 +259,26 @@ section {
 }
 
 .social-links a {
-    color: #aaaab8;
+    color: var(--muted-color);
     text-decoration: none;
     transition: 0.3s;
 }
 
 .social-links a:hover {
-    color: #a78bfa;
+    color: var(--accent-color);
 }
 
 .site-footer {
     text-align: center;
     padding: 25px;
-    border-top: 1px solid #24242e;
-    color: #777784;
+    border-top: 1px solid var(--border-color);
+    color: var(--muted-color);
     font-size: 13px;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 4px;
 }
 
 @media (max-width: 850px) {
