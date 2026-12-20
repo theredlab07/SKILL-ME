@@ -1,7 +1,7 @@
 
 console.log("Portfolio JavaScript loaded successfully!");
 
-// Project data
+// PROJECT DATA
 const projects = [
     {
         title: "EvalMind",
@@ -11,7 +11,7 @@ const projects = [
     },
     {
         title: "Automatic License Plate Recognition",
-        description: "A computer vision project concept to identify vehicle license plates and extract their characters.",
+        description: "A computer vision project designed to identify vehicle license plates and extract their characters.",
         tags: ["AI/ML"],
         link: "#"
     },
@@ -23,13 +23,13 @@ const projects = [
     }
 ];
 
-// Select HTML elements
+// SELECT ELEMENTS
 const projectContainer = document.querySelector("#project-container");
 const filterButtons = document.querySelectorAll(".filter-btn");
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
 
-// Generate project cards
+// RENDER PROJECTS
 function renderProjects(filter = "All") {
 
     const filteredProjects = filter === "All"
@@ -40,34 +40,35 @@ function renderProjects(filter = "All") {
 
     filteredProjects.forEach((project, index) => {
 
-        const card = `
-            <article class="card">
-                <span class="project-number">
-                    ${String(index + 1).padStart(2, "0")}
-                </span>
+        const card = document.createElement("article");
+        card.className = "card";
 
-                <h3>${project.title}</h3>
+        card.innerHTML = `
+            <span class="project-number">
+                ${String(index + 1).padStart(2, "0")}
+            </span>
 
-                <p>${project.description}</p>
+            <h3>${project.title}</h3>
 
-                <div class="project-tags">
-                    ${project.tags.map(tag =>
-                        `<span class="project-tag">${tag}</span>`
-                    ).join("")}
-                </div>
+            <p>${project.description}</p>
 
-                <a href="${project.link}">Explore Project ↗</a>
-            </article>
+            <div class="project-tags">
+                ${project.tags.map(tag =>
+                    `<span class="project-tag">${tag}</span>`
+                ).join("")}
+            </div>
+
+            <a href="${project.link}">Explore Project ↗</a>
         `;
 
-        projectContainer.innerHTML += card;
+        projectContainer.appendChild(card);
     });
 }
 
-// Display all projects initially
+// SHOW ALL PROJECTS INITIALLY
 renderProjects();
 
-// Filter button functionality
+// PROJECT FILTERS
 filterButtons.forEach(button => {
 
     button.addEventListener("click", () => {
@@ -85,7 +86,7 @@ filterButtons.forEach(button => {
 
 });
 
-// Mobile menu functionality
+// HAMBURGER MENU
 menuToggle.addEventListener("click", () => {
 
     const isOpen = navLinks.classList.toggle("open");
@@ -99,7 +100,7 @@ menuToggle.addEventListener("click", () => {
 
 });
 
-// Close menu when a navigation link is clicked
+// CLOSE MENU AFTER NAVIGATION
 navLinks.querySelectorAll("a").forEach(link => {
 
     link.addEventListener("click", () => {
