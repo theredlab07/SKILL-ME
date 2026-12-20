@@ -4,17 +4,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Personal portfolio showcasing projects, skills and contact information.">
-    <title>Vivek's Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Vivek Mandadi's personal portfolio showcasing projects and skills.">
+    <title>Vivek Mandadi | Portfolio</title>
+
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
 </head>
 <body>
 
     <header class="site-header">
         <a class="logo" href="#top">Vivek Mandadi<span>.</span></a>
 
-        <nav aria-label="Main navigation">
-            <ul class="nav-links">
+        <nav class="main-nav" aria-label="Main navigation">
+            <button class="menu-toggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="nav-links">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="nav-links">
                 <li><a href="#about">About</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#contact">Contact</a></li>
@@ -29,11 +40,10 @@
                 <span class="tag">WELCOME TO MY PORTFOLIO</span>
 
                 <h1>Hi, I'm <span>Vivek</span></h1>
-
                 <h2>Developer & Creative Thinker</h2>
 
                 <p>
-                    I'm a web developer passionate about building clean,
+                    I'm a developer passionate about building clean,
                     modern and user-friendly digital experiences.
                     I enjoy turning creative ideas into reality through code.
                 </p>
@@ -45,12 +55,10 @@
             </div>
 
             <div class="hero-image">
-                <img
-                    src="images/profile.jpg"
-                    alt="Portrait of Your Name smiling at the camera"
-                    width="300"
-                    height="350"
-                >
+                <img src="images/profile.jpg"
+                     alt="Portrait of Vivek Mandadi"
+                     width="300"
+                     height="350">
             </div>
         </section>
 
@@ -58,32 +66,17 @@
             <div class="section-heading">
                 <span class="tag">WHAT I'VE BUILT</span>
                 <h2>My Projects</h2>
-                <p>Some things I've worked on recently.</p>
+                <p>Some ideas and projects I've worked on.</p>
             </div>
 
-            <div class="cards">
+            <div class="filter-buttons" aria-label="Filter projects">
+                <button class="filter-btn active" data-filter="All">All</button>
+                <button class="filter-btn" data-filter="AI/ML">AI/ML</button>
+                <button class="filter-btn" data-filter="Hackathon">Hackathon</button>
+                <button class="filter-btn" data-filter="Concept">Concept</button>
+            </div>
 
-                <article class="card">
-                    <span class="project-number">01</span>
-                    <h3>Project One</h3>
-                    <p>A one-line description of what this project does.</p>
-                    <a href="#">Explore Project ↗</a>
-                </article>
-
-                <article class="card">
-                    <span class="project-number">02</span>
-                    <h3>Project Two</h3>
-                    <p>A one-line description of what this project does.</p>
-                    <a href="#">Explore Project ↗</a>
-                </article>
-
-                <article class="card">
-                    <span class="project-number">03</span>
-                    <h3>Project Three</h3>
-                    <p>A one-line description of what this project does.</p>
-                    <a href="#">Explore Project ↗</a>
-                </article>
-
+            <div class="cards" id="project-container" aria-live="polite">
             </div>
         </section>
 
@@ -97,20 +90,23 @@
                 I'd love to hear from you.
             </p>
 
-            <a href="mailto:you@example.com" class="btn primary">
+            <a href="mailto:your-email@example.com" class="btn primary">
                 Say Hello ↗
             </a>
 
             <div class="social-links">
-                <a href="https://github.com/your-username">GitHub</a>
-                <a href="https://linkedin.com/in/your-username">LinkedIn</a>
+                <a href="https://github.com/theredlab07"
+                   target="_blank" rel="noopener noreferrer">GitHub</a>
+
+                <a href="https://www.linkedin.com/in/vivek-mandadi-6bb499327/"
+                   target="_blank" rel="noopener noreferrer">LinkedIn</a>
             </div>
         </section>
 
     </main>
 
     <footer class="site-footer">
-        <p>© 2026 Your Name. Built with passion.</p>
+        <p>© 2026 Vivek Mandadi. Built with passion.</p>
     </footer>
 
 </body>
